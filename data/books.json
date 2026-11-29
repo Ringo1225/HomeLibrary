@@ -155,12 +155,12 @@
  {
   "id": "b0015",
   "title": "除非我们亲历",
+  "author": "陈丹青",
   "category": "散文随笔",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143506(2).jpg",
-  "addedAt": "2026-11-16",
-  "author": "陈丹青"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0016",
@@ -823,13 +823,13 @@
  {
   "id": "b0075",
   "title": "一生伏首拜阳明",
+  "author": "鹤阑珊",
   "publisher": "同心出版社",
   "category": "历史",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143519(2).jpg",
-  "addedAt": "2026-11-16",
-  "author": "鹤阑珊"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0076",
@@ -1148,12 +1148,12 @@
  {
   "id": "b0103",
   "title": "关羽：由凡入神的历史与想象",
+  "author": "田海",
   "category": "历史",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143544(2).jpg",
-  "addedAt": "2026-11-16",
-  "author": "田海"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0104",
@@ -1559,12 +1559,12 @@
  {
   "id": "b0140",
   "title": "不分心：初学者的正念书",
+  "author": "乔·卡巴金",
   "category": "哲学心理",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143600(2).jpg",
-  "addedAt": "2026-11-16",
-  "author": "乔·卡巴金"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0141",
@@ -1798,12 +1798,12 @@
  {
   "id": "b0162",
   "title": "情关西游：从《西游记》到《西游补》",
+  "author": "张怡微",
   "category": "古典文学",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143606(2).jpg",
-  "addedAt": "2026-11-16",
-  "author": "张怡微"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0163",
@@ -1967,14 +1967,15 @@
  },
  {
   "id": "b0178",
-  "title": "文化苦旅（新版）",
+  "title": "文化苦旅",
   "author": "余秋雨",
   "publisher": "长江文艺出版社",
   "category": "散文随笔",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143606(2).jpg",
-  "notes": "和东方出版中心那本是不同版本",
+  "notes": "新版，和东方出版中心那本是不同版本",
   "addedAt": "2026-11-16"
  },
  {
@@ -2515,12 +2516,13 @@
  },
  {
   "id": "b0229",
-  "title": "中华人民共和国民法典（实用版）",
+  "title": "中华人民共和国民法典",
   "publisher": "中国法制出版社",
   "category": "法律",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143707(2).jpg",
+  "notes": "实用版",
   "addedAt": "2026-11-16"
  },
  {
@@ -3805,13 +3807,14 @@
  },
  {
   "id": "b0342",
-  "title": "中华人民共和国民法典（小开本）",
+  "title": "中华人民共和国民法典",
   "publisher": "中国法制出版社",
   "category": "法律",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143853(2).jpg",
-  "notes": "和实用版是两本",
+  "notes": "小开本，和实用版是两本",
   "addedAt": "2026-11-16"
  },
  {
@@ -3839,11 +3842,12 @@
  },
  {
   "id": "b0345",
-  "title": "漫长的告别（第二本）",
+  "title": "漫长的告别",
   "author": "雷蒙德·钱德勒",
   "translator": "姚向辉",
   "publisher": "读客",
   "category": "小说",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
@@ -4005,8 +4009,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0359",
@@ -4019,8 +4023,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0360",
@@ -4033,8 +4037,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0361",
@@ -4047,8 +4051,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0362",
@@ -4061,8 +4065,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0363",
@@ -4075,8 +4079,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0364",
@@ -4089,8 +4093,8 @@
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143920(2).jpg",
-  "addedAt": "2026-11-16",
-  "notes": "家里有两套，另一套在浅色书柜"
+  "notes": "家里有两套，另一套在浅色书柜",
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0365",
@@ -4162,14 +4166,14 @@
  {
   "id": "b0372",
   "title": "欠条：一百天无分文走天下寻诚信第一人的故事",
+  "author": "刘文松",
+  "publisher": "广西师范大学出版社",
   "category": "散文随笔",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143924(2).jpg",
   "notes": "作者名\"刘文松\"看得不太清",
-  "addedAt": "2026-11-16",
-  "author": "刘文松",
-  "publisher": "广西师范大学出版社"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0373",
@@ -4196,13 +4200,13 @@
  {
   "id": "b0375",
   "title": "Introduction to Advanced Mathematics: A Guide to Understanding Proofs",
+  "author": "Connie M. Campbell",
   "category": "数学科普",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_143924(2).jpg",
   "notes": "英文原版",
-  "addedAt": "2026-11-16",
-  "author": "Connie M. Campbell"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0376",
@@ -4449,30 +4453,32 @@
  },
  {
   "id": "b0397",
-  "title": "亲爱的安德烈（精装）",
+  "title": "亲爱的安德烈",
   "author": "龙应台、安德烈",
   "publisher": "广西师范大学出版社",
   "category": "散文随笔",
   "series": "龙应台人生三书",
   "volume": 1,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144132(2).jpg",
-  "notes": "和另一本平装《亲爱的安德烈》是两本",
+  "notes": "精装，和另一本平装《亲爱的安德烈》是两本",
   "addedAt": "2026-11-16"
  },
  {
   "id": "b0398",
-  "title": "目送（精装）",
+  "title": "目送",
   "author": "龙应台",
   "publisher": "广西师范大学出版社",
   "category": "散文随笔",
   "series": "龙应台人生三书",
   "volume": 2,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144132(2).jpg",
-  "notes": "和另一本《目送》是两本",
+  "notes": "精装，和另一本《目送》是两本",
   "addedAt": "2026-11-16"
  },
  {
@@ -4884,9 +4890,10 @@
  },
  {
   "id": "b0433",
-  "title": "中华人民共和国民法典（第三本）",
+  "title": "中华人民共和国民法典",
   "publisher": "中国民主法制出版社",
   "category": "法律",
+  "copy": 3,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144143(2).jpg",
@@ -4908,14 +4915,14 @@
  {
   "id": "b0435",
   "title": "现代经济学导论",
+  "author": "琼·罗宾逊、约翰·伊特韦尔",
   "publisher": "商务印书馆",
   "category": "经济管理",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144143(2).jpg",
   "notes": "汉译名著",
-  "addedAt": "2026-11-16",
-  "author": "琼·罗宾逊、约翰·伊特韦尔"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0436",
@@ -4930,10 +4937,13 @@
  },
  {
   "id": "b0437",
-  "title": "三体（第二套）",
+  "title": "三体",
   "author": "刘慈欣",
   "publisher": "重庆出版社",
   "category": "小说",
+  "series": "三体",
+  "volume": 1,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144143(2).jpg",
@@ -4942,10 +4952,13 @@
  },
  {
   "id": "b0438",
-  "title": "三体Ⅱ·黑暗森林（第二套）",
+  "title": "三体Ⅱ·黑暗森林",
   "author": "刘慈欣",
   "publisher": "重庆出版社",
   "category": "小说",
+  "series": "三体",
+  "volume": 2,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144143(2).jpg",
@@ -4954,10 +4967,13 @@
  },
  {
   "id": "b0439",
-  "title": "三体Ⅲ·死神永生（第二套）",
+  "title": "三体Ⅲ·死神永生",
   "author": "刘慈欣",
   "publisher": "重庆出版社",
   "category": "小说",
+  "series": "三体",
+  "volume": 3,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144143(2).jpg",
@@ -5131,10 +5147,11 @@
  },
  {
   "id": "b0454",
-  "title": "物理世界奇遇记（第二本）",
+  "title": "物理世界奇遇记",
   "author": "乔治·伽莫夫",
   "publisher": "科学出版社",
   "category": "数学科普",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144146(2).jpg",
@@ -5209,10 +5226,11 @@
  },
  {
   "id": "b0461",
-  "title": "半生为人（第二本）",
+  "title": "半生为人",
   "author": "徐晓",
   "publisher": "中国文史出版社",
   "category": "传记回忆",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144149(2).jpg",
@@ -5243,10 +5261,11 @@
  },
  {
   "id": "b0464",
-  "title": "守望的距离（第二本）",
+  "title": "守望的距离",
   "author": "周国平",
   "publisher": "浙江人民出版社",
   "category": "哲学心理",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144149(2).jpg",
@@ -5423,10 +5442,11 @@
  },
  {
   "id": "b0480",
-  "title": "金融的逻辑1（第二本）",
+  "title": "金融的逻辑1：金融何以富民强国",
   "author": "陈志武",
   "publisher": "广西师范大学出版社",
   "category": "经济管理",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144152(2).jpg",
@@ -5700,13 +5720,13 @@
  {
   "id": "b0504",
   "title": "你的第一本投资学",
+  "author": "宿文渊",
   "publisher": "中国华侨出版社",
   "category": "投资理财",
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144155(2).jpg",
-  "addedAt": "2026-11-16",
-  "author": "宿文渊"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0505",
@@ -6143,10 +6163,13 @@
  },
  {
   "id": "b0543",
-  "title": "阿城文集（第二套）之1",
+  "title": "阿城文集之一：棋王 树王 孩子王",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 1,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6155,10 +6178,13 @@
  },
  {
   "id": "b0544",
-  "title": "阿城文集（第二套）之2",
+  "title": "阿城文集之二：遍地风流",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 2,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6167,10 +6193,13 @@
  },
  {
   "id": "b0545",
-  "title": "阿城文集（第二套）之3",
+  "title": "阿城文集之三：威尼斯日记",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 3,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6179,10 +6208,13 @@
  },
  {
   "id": "b0546",
-  "title": "阿城文集（第二套）之4",
+  "title": "阿城文集之四：常识与通识",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 4,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6191,10 +6223,13 @@
  },
  {
   "id": "b0547",
-  "title": "阿城文集（第二套）之5",
+  "title": "阿城文集之五：闲话闲说",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 5,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6203,10 +6238,13 @@
  },
  {
   "id": "b0548",
-  "title": "阿城文集（第二套）之6",
+  "title": "阿城文集之六：文化不是味精",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 6,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6215,10 +6253,13 @@
  },
  {
   "id": "b0549",
-  "title": "阿城文集（第二套）之7",
+  "title": "阿城文集之七：脱腔",
   "author": "阿城",
   "publisher": "江苏凤凰文艺出版社",
   "category": "散文随笔",
+  "series": "阿城文集",
+  "volume": 7,
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/IMG_20261116_144200(2).jpg",
@@ -6844,13 +6885,13 @@
   "id": "b0603",
   "title": "癸酉本石头记后28回（典藏版）",
   "author": "（清）佚名 著；金俊俊、何玄鹤 编",
+  "publisher": "当代世界出版社",
   "category": "古典文学",
   "status": "owned",
   "confidence": "high",
   "source": "",
   "notes": "手头的书，按封面照片录入",
-  "addedAt": "2026-11-16",
-  "publisher": "当代世界出版社"
+  "addedAt": "2026-11-16"
  },
  {
   "id": "b0604",
@@ -6973,11 +7014,12 @@
  },
  {
   "id": "b0614",
-  "title": "索拉里斯星（第二本）",
+  "title": "索拉里斯星",
   "author": "斯坦尼斯瓦夫·莱姆",
   "translator": "靖振忠",
   "publisher": "译林出版社",
   "category": "小说",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/20261128_desk-row.jpg",
@@ -7260,11 +7302,12 @@
  },
  {
   "id": "b0639",
-  "title": "百年孤独（第二本）",
+  "title": "百年孤独",
   "author": "加西亚·马尔克斯",
   "translator": "范晔",
   "publisher": "南海出版公司",
   "category": "小说",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/20261128_bookcase-top.jpg",
@@ -7391,10 +7434,11 @@
  },
  {
   "id": "b0651",
-  "title": "城堡（第二本）",
+  "title": "城堡",
   "author": "卡夫卡",
   "publisher": "上海文艺出版社",
   "category": "小说",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/20261128_bookcase-top.jpg",
@@ -7571,11 +7615,12 @@
  },
  {
   "id": "b0667",
-  "title": "一九八四（第二本）",
+  "title": "一九八四",
   "author": "乔治·奥威尔",
   "translator": "董乐山",
   "publisher": "上海译文出版社",
   "category": "小说",
+  "copy": 2,
   "status": "owned",
   "confidence": "high",
   "source": "photos/done/20261128_bookcase-bottom.jpg",

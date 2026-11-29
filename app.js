@@ -10,7 +10,7 @@
   const state = {
     books: [], series: [], byId: new Map(),
     tab: store.get('tab', 'home'), q: '', view: store.get('view', 'shelf'), firstShelf: true, sort: store.get('sort', 'py'),
-    status: 'owned', cats: new Set(), pubs: new Set(), seriesOnly: false, pubMore: false,
+    status: 'owned', cats: new Set(), pubs: new Set(), seriesOnly: false, dupOnly: false, pubMore: false,
     seriesFilter: 'all', barCat: null, skin: store.get('skin', 'graphite'),
   };
 
@@ -65,6 +65,33 @@
     return esc(s.slice(0, at)) + '<mark>' + esc(s.slice(at, at + q.length)) + '</mark>' + esc(s.slice(at + q.length));
   }
 
+  // ---------- copies ----------
+  // Extra copies of a book share its title and author and carry copy: 2, 3…
+  function linkCopies() {
+    const g = new Map();
+    state.books.forEach((b) => {
+      b._copies = [b];
+      if (b.status !== 'owned') return;
+      const k = norm(b.title) + '|' + norm(b.author);
+      if (!g.has(k)) g.set(k, []);
+      g.get(k).push(b);
+    });
+    g.forEach((list) => { list.sort((a, b) => (a.copy || 1) - (b.copy || 1)); list.forEach((b) => { b._copies = list; }); });
+  }
+  const isDup = (b) => b._copies.length > 1;
+  const dupGroups = () => [...new Set(state.books.filter(isDup).map((b) => b._copies))].sort((a, b) => cmp(a[0]._sort, b[0]._sort));
+  // For the home card: a whole duplicated set counts once, shown by its first volume.
+  function dupItems() {
+    const items = new Map();
+    dupGroups().forEach((l) => {
+      const s = l.every((x) => x.series && x.series === l[0].series) ? l[0].series : null;
+      const k = s ? 'S:' + s : 'B:' + l[0].id;
+      if (!items.has(k)) items.set(k, { book: l[0], label: s ? `${l.length} 套` : `${l.length} 本`, n: 0 });
+      items.get(k).n += l.length;
+    });
+    return [...items.values()];
+  }
+
   // ---------- series ----------
   let _series = null;
   function seriesInfo() {
@@ -74,7 +101,8 @@
     _series = [...names].map((name) => {
       const def = defs.get(name) || {};
       const members = state.books.filter((b) => b.series === name).sort((a, b) => (a.volume || 0) - (b.volume || 0));
-      const have = new Map(members.filter((b) => b.status === 'owned' && b.volume).map((b) => [b.volume, b]));
+      const have = new Map();
+      members.forEach((b) => { if (b.status === 'owned' && b.volume && !have.has(b.volume)) have.set(b.volume, b); });
       const want = new Set(members.filter((b) => b.status === 'wanted' && b.volume).map((b) => b.volume));
       const total = def.total || null; const missing = [];
       if (total) for (let v = 1; v <= total; v++) if (!have.has(v)) missing.push(v);
@@ -89,8 +117,9 @@
   const filtered = ({ ignoreCats = false, ignorePubs = false } = {}) => state.books.filter((b) => statusOk(b, state.status)
     && (ignoreCats || !state.cats.size || state.cats.has(b.category || '未分类'))
     && (ignorePubs || !state.pubs.size || state.pubs.has(b.publisher || '未记录'))
-    && (!state.seriesOnly || b.series));
-  const activeFilters = () => (state.status !== 'owned' ? 1 : 0) + state.cats.size + state.pubs.size + (state.seriesOnly ? 1 : 0);
+    && (!state.seriesOnly || b.series)
+    && (!state.dupOnly || isDup(b)));
+  const activeFilters = () => (state.status !== 'owned' ? 1 : 0) + state.cats.size + state.pubs.size + (state.seriesOnly ? 1 : 0) + (state.dupOnly ? 1 : 0);
   const countBy = (list, key) => { const m = new Map(); list.forEach((b) => { const k = key(b); m.set(k, (m.get(k) || 0) + 1); }); return m; };
 
   // ---------- pieces ----------
@@ -114,18 +143,18 @@
     const cls = ['spine', ['', 'f1', 'f2', ''][(h >> 9) % 4], b.confidence === 'low' ? 'low' : '', b.status === 'wanted' ? 'wanted' : '', b.volume ? 'hv' : ''].join(' ');
     return `<div class="slot${h % 47 === 0 ? ' lean' : ''}${i > 40 ? ' still' : ''}" style="--i:${i}"><button class="${cls}" data-book="${b.id}" aria-label="${esc(b.title)}${b.author ? '，' + esc(b.author) : ''}" style="--w:${W}px;--h:${H}px;--c:${c};--t:${t};--fs:${fs}px">${top ? `<span class="top">${esc(top)}</span>` : ''}<span class="tt${latin ? ' mixed' : ''}">${esc(main)}</span>${b.volume ? `<span class="vn">${b.volume}</span>` : ''}</button></div>`;
   }
-  function cover(b, { caption = true } = {}) {
+  function cover(b, { caption = true, flag = '' } = {}) {
     const len = [...b.title].length;
     const fs = len <= 4 ? 17 : len <= 8 ? 15 : len <= 14 ? 13 : 12;
     const tag = caption ? 'button' : 'div';
     return `<${tag} class="cv"${caption ? ` data-book="${b.id}" aria-label="${esc(b.title)}"` : ' aria-hidden="true"'} style="--c1:${b._p.c1};--c2:${b._p.c2};--ct:${b._p.ct};--fs:${fs}px">
       <div class="art"><div class="t">${esc(b.title)}</div><div class="a">${esc(b.author || '')}</div>
-      ${b.volume ? `<div class="vol num">${b.volume}</div>` : ''}${b.status === 'wanted' ? '<div class="flag">想买</div>' : b.confidence === 'low' ? '<div class="flag">待核对</div>' : ''}</div>
+      ${b.volume ? `<div class="vol num">${b.volume}</div>` : ''}${b.status === 'wanted' ? '<div class="flag">想买</div>' : b.confidence === 'low' ? '<div class="flag">待核对</div>' : flag || isDup(b) ? `<div class="flag">${esc(flag || b._copies.length + ' 本')}</div>` : ''}</div>
       ${caption ? `<div class="cap">${esc(b.title)}</div><div class="cap2">${esc(b.author || b.publisher || '')}</div>` : ''}</${tag}>`;
   }
   function row(b, rawQ = '') {
     const first = [...(b.title.replace(/^[《「“"(（\s]+/, '') || '书')][0];
-    const tags = [b.series && b.volume ? `<span class="tag">第${b.volume}册</span>` : '', b.status === 'wanted' ? '<span class="tag hot">想买</span>' : '', b.confidence === 'low' ? '<span class="tag hot">待核对</span>' : ''].join('');
+    const tags = [b.series && b.volume ? `<span class="tag">第${b.volume}册</span>` : '', isDup(b) ? `<span class="tag">共 ${b._copies.length} 本</span>` : '', b.status === 'wanted' ? '<span class="tag hot">想买</span>' : '', b.confidence === 'low' ? '<span class="tag hot">待核对</span>' : ''].join('');
     const m = [b.author, b.translator && b.translator + ' 译', b.publisher].filter(Boolean).map((x) => hl(x, rawQ)).join('　');
     return `<button class="row" data-book="${b.id}"><span class="av" style="--c1:${b._p.c1};--ct:${b._p.ct}">${esc(first)}</span>
       <span class="bd"><div class="t">${hl(b.title, rawQ)}${tags}</div>${m ? `<div class="m">${m}</div>` : ''}</span>
@@ -172,6 +201,7 @@
     const incomplete = S.filter((s) => s.total && s.missing.length).sort((a, b) => b.have.size / b.total - a.have.size / a.total).slice(0, 4);
     const recent = state.books.slice().sort((a, b) => cmp(b.id, a.id)).slice(0, 12);
     const lowN = state.books.filter((b) => b.confidence === 'low').length;
+    const dups = dupItems(); const dupN = dups.reduce((n, x) => n + x.n, 0);
 
     $('#main').innerHTML = `<div class="home">
       <div class="tiles span-6">
@@ -203,6 +233,11 @@
         <div class="card-h"><h3>最近录入</h3><button class="link" data-recent>全部</button></div>
         <div class="strip">${recent.map((b) => cover(b)).join('')}</div>
       </section>
+
+      ${dups.length ? `<section class="card span-6">
+        <div class="card-h"><h3>重复的书<span class="h-sub">${dups.length} 种，共 ${dupN} 本</span></h3><button class="link" data-dup-go>全部</button></div>
+        <div class="strip">${dups.map((x) => cover(x.book, { flag: x.label })).join('')}</div>
+      </section>` : ''}
 
       <section class="card tipcard span-6">
         <span class="bolt"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
@@ -238,6 +273,7 @@
       if (state.cats.size > 1) state.cats.forEach((c) => pills.push(`<button class="pill" data-unset-cat="${esc(c)}">${esc(c)}${X}</button>`));
       state.pubs.forEach((p) => pills.push(`<button class="pill" data-unset-pub="${esc(p)}">${esc(p)}${X}</button>`));
       if (state.seriesOnly) pills.push(`<button class="pill" data-unset="series">只看套书${X}</button>`);
+      if (state.dupOnly) pills.push(`<button class="pill" data-unset="dup">有重复的书${X}</button>`);
       if (pills.length) html += `<div class="pills">${pills.join('')}<button class="pill reset" data-unset="all">全部清除</button></div>`;
       if (!list.length) html += '<div class="empty"><b>没有符合条件的书</b><button data-unset="all" style="color:var(--accent)">清除筛选</button></div>';
     }
@@ -396,9 +432,10 @@
       <div class="fs"><h3>分类（可多选）</h3><div class="opts">${cats.map((c) => `<button class="opt${state.cats.has(c) ? ' on' : ''}" aria-pressed="${state.cats.has(c)}" data-fcat="${esc(c)}"><i style="background:${CAT[c] || CAT['其他']}"></i>${esc(c)}<span class="n num">${cc.get(c)}</span></button>`).join('')}</div></div>
       <div class="fs"><h3>出版社</h3><div class="opts">${pubs.map((p) => `<button class="opt${state.pubs.has(p) ? ' on' : ''}" aria-pressed="${state.pubs.has(p)}" data-pub="${esc(p)}">${esc(p)}<span class="n num">${pc.get(p) || 0}</span></button>`).join('')}${more ? `<button class="opt more" data-act="more">还有 ${pc.size - 10} 家</button>` : ''}</div></div>
       <div class="fs switch-row"><span>只看套书里的书</span><button class="switch${state.seriesOnly ? ' on' : ''}" data-act="series" role="switch" aria-checked="${state.seriesOnly}" aria-label="只看套书"></button></div>
+      <div class="fs switch-row"><span>只看有重复的书</span><button class="switch${state.dupOnly ? ' on' : ''}" data-act="dup" role="switch" aria-checked="${state.dupOnly}" aria-label="只看有重复的书"></button></div>
       <div class="sheet-foot"><button class="btn sec" data-act="reset">重置</button><button class="btn pri" data-act="close">显示 ${filtered().length} 本</button></div>`;
   }
-  const resetFilters = () => { state.status = 'owned'; state.cats.clear(); state.pubs.clear(); state.seriesOnly = false; };
+  const resetFilters = () => { state.status = 'owned'; state.cats.clear(); state.pubs.clear(); state.seriesOnly = false; state.dupOnly = false; };
 
   function openBook(id, trigger) {
     const b = state.byId.get(id); if (!b) return;
@@ -409,9 +446,17 @@
       ['出版社', b.publisher && esc(b.publisher), true], ['套书', s && `<a href="#" data-series-link="${esc(s.name)}">${esc(s.name)}</a>${b.volume ? `　第 ${b.volume} 册` : ''}${s.total ? `，共 ${s.total} 册` : ''}`, true],
       ['备注', b.notes && esc(b.notes), true], ['录入日期', b.addedAt && esc(b.addedAt)], ['分类', esc(b.category || '未分类')],
     ].filter(([, v]) => v);
+    const n = b._copies.length;
+    const copies = n > 1 ? `<div class="rel"><h3>家里有 ${n} 本</h3><div class="list copies">${b._copies.map((x, i) => {
+      const cur = x === b; const meta = [x.publisher, x.translator && x.translator + ' 译', x.notes, x.addedAt && x.addedAt + ' 录入'].filter(Boolean).join('　');
+      return `<button class="row${cur ? ' cur' : ''}" data-book="${x.id}"${cur ? ' aria-current="true"' : ''}><span class="av num" style="--c1:${x._p.c1};--ct:${x._p.ct}">${i + 1}</span>
+        <span class="bd"><div class="t">第 ${i + 1} 本${cur ? '<span class="tag">正在看</span>' : ''}</div>${meta ? `<div class="m">${esc(meta)}</div>` : ''}</span>
+        <span class="chev"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>`;
+    }).join('')}</div></div>` : '';
     openSheet(`<div class="detail-top">${cover(b, { caption: false })}<div><h2>${esc(b.title)}</h2><div class="by">${esc([b.author, b.translator && b.translator + ' 译'].filter(Boolean).join('　'))}</div>
-        <div class="badges">${b.status === 'owned' ? '<span class="bd-pill ok">家里有</span>' : '<span class="bd-pill hot">想买</span>'}${b.confidence === 'low' ? '<span class="bd-pill hot">待核对</span>' : ''}</div></div></div>
+        <div class="badges">${b.status === 'owned' ? `<span class="bd-pill ok">${n > 1 ? `家里有 ${n} 本` : '家里有'}</span>` : '<span class="bd-pill hot">想买</span>'}${b.confidence === 'low' ? '<span class="bd-pill hot">待核对</span>' : ''}</div></div></div>
       <div class="facts">${facts.map(([k, v, w]) => `<div class="fact${w ? ' wide' : ''}"><small>${k}</small><span>${v}</span></div>`).join('')}</div>
+      ${copies}
       ${s && s.members.length > 1 ? `<div class="rel"><h3>同一套</h3><div class="spine-strip">${s.members.map((x) => spine(x)).join('')}</div></div>` : ''}
       ${same.length ? `<div class="rel"><h3>${esc(b.author)}的其他书</h3><div class="strip">${same.map((x) => cover(x)).join('')}</div></div>` : ''}`, 'book', trigger);
   }
@@ -433,6 +478,7 @@
     else if (d.fcat) state.cats.has(d.fcat) ? state.cats.delete(d.fcat) : state.cats.add(d.fcat);
     else if (d.pub) state.pubs.has(d.pub) ? state.pubs.delete(d.pub) : state.pubs.add(d.pub);
     else if (d.act === 'series') state.seriesOnly = !state.seriesOnly;
+    else if (d.act === 'dup') state.dupOnly = !state.dupOnly;
     else if (d.act === 'more') state.pubMore = true;
     else if (d.act === 'reset') resetFilters();
     else if (d.act === 'close') { closeSheet(); if (state.tab !== 'books') go('books'); return; }
@@ -488,12 +534,13 @@
     else if (d.go) go(d.go);
     else if (d.bar) { state.barCat = d.bar; renderHome(); }
     else if (d.catGo !== undefined) { state.cats = new Set([d.catGo]); state.status = 'owned'; go('books'); }
+    else if (d.dupGo !== undefined) { resetFilters(); state.dupOnly = true; go('books'); }
     else if (d.recent !== undefined) { state.sort = 'recent'; store.set('sort', 'recent'); go('books'); }
     else if (d.cat !== undefined) { const k = d.cat; if (!k || (state.cats.size === 1 && state.cats.has(k))) state.cats.clear(); else state.cats = new Set([k]); render(); }
     else if (d.sort) { state.sort = d.sort; store.set('sort', d.sort); render(); }
     else if (d.view) { state.view = d.view; store.set('view', d.view); state.firstShelf = d.view === 'shelf'; render(); }
     else if (d.sf) { state.seriesFilter = d.sf; render(); }
-    else if (d.unset) { if (d.unset === 'all') resetFilters(); else if (d.unset === 'status') state.status = 'owned'; else state.seriesOnly = false; render(); }
+    else if (d.unset) { if (d.unset === 'all') resetFilters(); else if (d.unset === 'status') state.status = 'owned'; else if (d.unset === 'dup') state.dupOnly = false; else state.seriesOnly = false; render(); }
     else if (d.unsetCat) { state.cats.delete(d.unsetCat); render(); }
     else if (d.unsetPub) { state.pubs.delete(d.unsetPub); render(); }
     if (t.isConnected) return;
@@ -518,6 +565,6 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   (async () => {
     const [books, series] = await Promise.all([fetch('data/books.json').then((r) => r.json()), fetch('data/series.json').then((r) => r.json()).catch(() => [])]);
-    state.books = books; state.series = series; books.forEach((b) => { indexBook(b); state.byId.set(b.id, b); }); render();
+    state.books = books; state.series = series; books.forEach((b) => { indexBook(b); state.byId.set(b.id, b); }); linkCopies(); render();
   })().catch((err) => { $('#main').innerHTML = `<div class="empty"><b>书目没加载出来</b>${esc(err.message)}。检查网络后刷新页面。</div>`; });
 })();

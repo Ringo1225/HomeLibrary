@@ -17,6 +17,7 @@ A static PWA (no build step) the family opens on their phones to look up which b
 | translator / publisher | | record if it's on the spine, otherwise look it up online or leave empty |
 | category | | use existing categories when possible: 小说, 科幻, 历史, 儿童, 社科, 传记, 艺术, 生活, 教辅, 外文, 工具书… |
 | series / volume | | for sets; `series` must match `name` in series.json exactly |
+| copy | | for a second (third…) copy of a book already in the catalog: `2`, `3`…; same title and author as the first copy, edition differences go in `notes`. The first copy has no `copy`. The app groups copies and shows "共 N 本" |
 | status | ✓ | `owned` or `wanted` |
 | confidence | | `low` = spine was blurry or recognition uncertain; shown in the app as "待核对" (to verify) |
 | source | | the photo path in `photos/done/` |
@@ -26,7 +27,7 @@ A static PWA (no build step) the family opens on their phones to look up which b
 1. Photos are in `photos/inbox/` or were sent in the conversation (spine photos, usually one shelf row each).
 2. Recognize each photo from left to right, one entry per book. When a spine is unclear, record the best guess with `confidence: "low"`, and list it to the user afterwards for confirmation or a cover photo.
 3. Look up missing author/publisher info online as needed. When a book belongs to a set, add an entry to `series.json` (look up the total volume count).
-4. Check for duplicates before adding: an existing entry with the same normalized title + author + volume means skip it. If the same book is on the wanted list, change it to `owned`.
+4. Check for duplicates before adding: an existing entry with the same normalized title + author + volume from the *same photo/shelf* means skip it. If it's a different physical copy (another shelf), add it with the same title and `copy: N`. If the same book is on the wanted list, change it to `owned`.
 5. Delete the sample entries on the first real batch (the first entry's notes say "示例数据", meaning sample data).
 6. Run `node scripts/validate.mjs`; it must pass. Move the photos to `photos/done/` (prefix the filename with the date).
 7. Report to the user: N books added, M to verify (list them), skipped duplicates, newly found set gaps.

@@ -32,9 +32,11 @@ books.forEach((b, i) => {
   if (!b.category) warnings.push(`${where}: 没有分类`);
   if (b.volume != null && !(Number.isInteger(b.volume) && b.volume > 0)) errors.push(`${where}: volume 必须是正整数`);
   if (b.volume != null && !b.series) errors.push(`${where}: 有 volume 但没有 series`);
+  if (b.copy != null && !(Number.isInteger(b.copy) && b.copy >= 2)) errors.push(`${where}: copy 必须是 2 以上的整数（第一本不写 copy）`);
+  if (/（第[二三四五]本）|（第[二三四五]套）/.test(b.title ?? '')) warnings.push(`${where}: 书名里写了第几本，改用 copy 字段`);
 
-  // Same title + author + volume twice is almost always a duplicate entry.
-  const k = `${norm(b.title)}|${norm(b.author)}|${b.volume ?? ''}`;
+  // Same title + author + volume + copy twice is almost always a duplicate entry.
+  const k = `${norm(b.title)}|${norm(b.author)}|${b.volume ?? ''}|${b.copy ?? 1}`;
   if (keys.has(k)) {
     const other = keys.get(k);
     const msg = `${where}: 与 ${other.where} 重复`;
@@ -55,6 +57,15 @@ series.forEach((s, i) => {
 [...new Set(books.map((b) => b.series).filter(Boolean))]
   .filter((n) => !seriesNames.has(n))
   .forEach((n) => warnings.push(`套书「${n}」没有在 series.json 里登记总册数`));
+
+// Every copy N needs copies 1..N-1 of the same book.
+const copyKey = (b) => `${norm(b.title)}|${norm(b.author)}`;
+const copies = new Map();
+books.forEach((b) => { const k = copyKey(b); if (!copies.has(k)) copies.set(k, new Set()); copies.get(k).add(b.copy ?? 1); });
+books.filter((b) => b.copy).forEach((b) => {
+  const have = copies.get(copyKey(b));
+  for (let n = 1; n < b.copy; n++) if (!have.has(n)) errors.push(`${b.id} 《${b.title}》: 是第 ${b.copy} 本，但没有第 ${n} 本`);
+});
 
 const owned = books.filter((b) => b.status === 'owned').length;
 const low = books.filter((b) => b.confidence === 'low').length;
